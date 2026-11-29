@@ -1,0 +1,17 @@
+fastapi>=0.115.6
+uvicorn[standard]>=0.34.0
+python-dotenv>=1.1.0
+pydantic-settings>=2.9.1
+supabase>=2.15.0
+langchain>=0.3.25
+langchain-classic>=1.0.0
+langchain-core>=0.3.61
+langchain-community>=0.3.24
+langchain-google-genai>=2.1.4
+langchain-huggingface>=0.1.2
+langchain-mistralai>=0.2.8
+langchain-pinecone>=0.2.13
+faiss-cpu>=1.11.0
+pymupdf>=1.25.5
+youtube-transcript-api>=1.0.3
+python-multipart>=0.0.20
