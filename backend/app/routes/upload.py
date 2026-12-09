@@ -8,7 +8,9 @@ from app.utils.source_manager import SourceManager
 
 router = APIRouter()
 
-UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "uploads")
+# Vercel functions have a read-only deployment filesystem.
+# /tmp is writable but ephemeral, which is sufficient for temporary PDF processing.
+UPLOAD_DIR = "/tmp/insighta_uploads"
 
 
 @router.post("/upload")
@@ -29,24 +31,24 @@ async def upload_pdf(file: UploadFile, request: Request):
     finally:
         if os.path.exists(file_path):
             os.remove(file_path)
-    
+
     for i, doc in enumerate(docs):
         doc.metadata["page_number"] = i + 1
         doc.metadata["source"] = file.filename
         # Enrich with source tracking
         doc.metadata = SourceManager.enrich_chunk_metadata(doc.metadata, source_id)
-    
+
     chunks = split_text(docs)
 
     vector_db = create_vector_store(chunks)
 
-    # ✅ store in FastAPI app state (correct way)
+    # Store in FastAPI app state
     request.app.state.vector_db = vector_db
 
     # Track source in app state for frontend
-    if not hasattr(request.app.state, 'sources'):
+    if not hasattr(request.app.state, "sources"):
         request.app.state.sources = {}
-    
+
     request.app.state.sources[source_id] = {
         "source_id": source_id,
         "name": file.filename,
