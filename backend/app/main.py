@@ -13,10 +13,11 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Insighta API", version="2.0.0", lifespan=lifespan)
 
+# The frontend is deployed separately; API access is public for this demo.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
-    allow_credentials=True,
+    allow_origins=["*"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
