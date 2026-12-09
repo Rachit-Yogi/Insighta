@@ -1,6 +1,6 @@
 [project]
 name = "insighta-api"
-version = "2.0.1"
+version = "2.0.2"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115.6",
@@ -13,7 +13,6 @@ dependencies = [
     "langchain-core>=0.3.61",
     "langchain-community>=0.3.24",
     "langchain-google-genai>=2.1.4",
-    "langchain-huggingface>=0.1.2",
     "langchain-mistralai>=0.2.8",
     "langchain-pinecone>=0.2.13",
     "faiss-cpu>=1.11.0",
